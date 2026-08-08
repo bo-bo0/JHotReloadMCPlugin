@@ -298,8 +298,8 @@ public class JHotReloadPlugin extends JavaPlugin
         );
 
         label.setToolTipText(
-                "JHotReload is currently active. "
-                        + "Disable it when exporting the mod or "
+                "Hot reloading is currently active. "
+                        + "You could notice unexpected behaviours, disable it "
                         + "to prevent value sharing between "
                         + "different instances."
         );

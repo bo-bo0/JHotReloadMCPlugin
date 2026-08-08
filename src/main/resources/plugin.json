@@ -7,7 +7,7 @@
   "javaplugin": "net.jhotreloadplugin.JHotReloadPlugin",
   "info": {
     "name": "JHotReload",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "A MCreator plugin that allows modders to change variable values at runtime.",
     "author": "bo bo"
   }
