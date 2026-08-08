@@ -26,6 +26,9 @@ public final class HotVariablesWindow extends JDialog
     private final MCreator mcreator;
     private final JTree fileTree;
     private final HotVariablesEditorPanel editorPanel;
+    private final java.util.HashSet<Path> expandedPaths = new java.util.HashSet<>();
+
+    private Path selectedPath;
 
     public HotVariablesWindow(MCreator mcreator)
     {
@@ -103,6 +106,8 @@ public final class HotVariablesWindow extends JDialog
 
     public void refresh()
     {
+        saveTreeState();
+
         var rootPath = JHotReloadRuntimePaths.getRoot(
                 mcreator.getWorkspace()
         );
@@ -117,7 +122,14 @@ public final class HotVariablesWindow extends JDialog
 
             fileTree.setRootVisible(true);
 
-            expandRoot();
+            if (expandedPaths.isEmpty())
+            {
+                expandRoot();
+            }
+            else
+            {
+                restoreTreeState();
+            }
         }
         catch (IOException exception)
         {
@@ -222,6 +234,115 @@ public final class HotVariablesWindow extends JDialog
                 );
             }
         });
+    }
+
+    private void saveTreeState()
+    {
+        expandedPaths.clear();
+        selectedPath = null;
+
+        var root = fileTree.getModel().getRoot();
+
+        if (!(root instanceof DefaultMutableTreeNode rootNode))
+        {
+            return;
+        }
+
+        var rootTreePath = new TreePath(
+                rootNode.getPath()
+        );
+
+        var expandedDescendants =
+                fileTree.getExpandedDescendants(
+                        rootTreePath
+                );
+
+        if (expandedDescendants != null)
+        {
+            while (expandedDescendants.hasMoreElements())
+            {
+                var treePath =
+                        expandedDescendants.nextElement();
+
+                var node =
+                        (DefaultMutableTreeNode)
+                                treePath.getLastPathComponent();
+
+                if (node.getUserObject()
+                        instanceof RuntimePathNode runtimeNode)
+                {
+                    expandedPaths.add(
+                            runtimeNode.path()
+                    );
+                }
+            }
+        }
+
+        var selectionPath =
+                fileTree.getSelectionPath();
+
+        if (selectionPath == null)
+        {
+            return;
+        }
+
+        var selectedNode =
+                (DefaultMutableTreeNode)
+                        selectionPath.getLastPathComponent();
+
+        if (selectedNode.getUserObject()
+                instanceof RuntimePathNode runtimeNode)
+        {
+            selectedPath = runtimeNode.path();
+        }
+    }
+
+    private void restoreTreeState()
+    {
+        var root = fileTree.getModel().getRoot();
+
+        if (!(root instanceof DefaultMutableTreeNode rootNode))
+        {
+            return;
+        }
+
+        restoreNodeState(rootNode);
+    }
+
+    private void restoreNodeState(
+            DefaultMutableTreeNode node
+    )
+    {
+        if (node.getUserObject()
+                instanceof RuntimePathNode runtimeNode)
+        {
+            var treePath = new TreePath(
+                    node.getPath()
+            );
+
+            if (expandedPaths.contains(
+                    runtimeNode.path()
+            ))
+            {
+                fileTree.expandPath(treePath);
+            }
+
+            if (runtimeNode.path().equals(
+                    selectedPath
+            ))
+            {
+                fileTree.setSelectionPath(treePath);
+                fileTree.scrollPathToVisible(treePath);
+            }
+        }
+
+        for (int i = 0; i < node.getChildCount(); i++)
+        {
+            restoreNodeState(
+                    (DefaultMutableTreeNode)
+                            node.getChildAt(i)
+            );
+        }
     }
 
     private record RuntimePathNode(

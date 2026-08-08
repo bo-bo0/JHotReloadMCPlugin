@@ -8,7 +8,7 @@
   "info": {
     "name": "JHotReload",
     "version": "1.0.0",
-    "description": "A MCreator plugin that allows modders to change variable values at runtime using the JHotReload library.",
+    "description": "A MCreator plugin that allows modders to change variable values at runtime.",
     "author": "bo bo"
   }
 }

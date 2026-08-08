@@ -54,8 +54,14 @@ public class JHotReloadPlugin extends JavaPlugin
     {
         try
         {
+            var hotVariablesWindow =
+                    new HotVariablesWindow(mcreator);
+
             var openHotVariablesAction =
-                    createOpenHotVariablesAction(mcreator);
+                    createOpenHotVariablesAction(
+                            mcreator,
+                            hotVariablesWindow
+                    );
 
             var openConfigAction =
                     createOpenConfigAction(mcreator);
@@ -84,12 +90,18 @@ public class JHotReloadPlugin extends JavaPlugin
         }
     }
 
-    private BasicAction createOpenHotVariablesAction(MCreator mcreator)
+    private BasicAction createOpenHotVariablesAction(
+            MCreator mcreator,
+            HotVariablesWindow hotVariablesWindow
+    )
     {
         return new BasicAction(
                 mcreator.getActionRegistry(),
                 L10N.t("plugin.jhotreload.open_variables"),
-                event -> openHotVariablesWindow(mcreator)
+                event -> openHotVariablesWindow(
+                        mcreator,
+                        hotVariablesWindow
+                )
         );
     }
 
@@ -336,11 +348,14 @@ public class JHotReloadPlugin extends JavaPlugin
         }
     }
 
-    private void openHotVariablesWindow(MCreator mcreator)
+    private void openHotVariablesWindow(
+            MCreator mcreator,
+            HotVariablesWindow hotVariablesWindow
+    )
     {
         try
         {
-            new HotVariablesWindow(mcreator).open();
+            hotVariablesWindow.open();
         }
         catch (Exception exception)
         {
