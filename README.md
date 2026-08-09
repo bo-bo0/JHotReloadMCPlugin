@@ -123,7 +123,8 @@ When <code>crashOnJReadWriteFailure</code> is enabled if a Hot Variable fails to
 
 If one or more errors occur, they will be reported in <code>run/JHotReload/@ErrorLog.log</code>.
 
-<br><br>
+
+<hr>
 
 This plugin is a <strong>MCreator</strong> implementation of the <strong>JHotReload</strong> library (that was also made by me).
 
