@@ -29,7 +29,7 @@ This is especially useful while balancing or testing things such as:
 <h2 align="center">How to use it</h2>
 When you want a variable whose value can be manually changed while Minecraft is running, declare it as a Hot Variable instead of a normal one. And that's it! Now you can change its value at runtime. 
 
-A Hot Variable can be both delcared in procedures and custom code.
+A Hot Variable can be both declared in procedures and custom code.
 See <a href="#procedures"><b>Procedures</b></a>.
 See <a href="https://github.com/bo-bo0/JHotReload#htui"><b>Custom Code</b></a>.
 
@@ -54,7 +54,7 @@ Once you do, this window will pop up:
 <img src="reporesources/just_opened_editor.png" alt="Hot Variables Editor window opened" width="400">
 
 
-On the left side, under <code>JHotReload</code>, you can navigate your wrokspace directory structure. Locate a mod element that contains Hot Variables (elements that don't contain any Hot Variable will not be shown) and select it. (Note that Hot Variables will only appear here if the code/procedure where they are declared runs at least one time, you only need to make it run once and hit the <code>Refresh</code> button, no need to restart the game).
+On the left side, under <code>JHotReload</code>, you can navigate your workspace directory structure. Locate a mod element that contains Hot Variables (elements that don't contain any Hot Variable will not be shown) and select it. (Note that Hot Variables will only appear here if the code/procedure where they are declared runs at least one time, you only need to make it run once and hit the <code>Refresh</code> button, no need to restart the game).
 
 Now the window will become something like this:
 
@@ -95,7 +95,7 @@ Simple procedure example:
 
 <img src="reporesources/hot_example.png" alt="Procedure example" width="600">
 
-This procedure will constantly dispaly a value in chat, try changing said value in the <a href="#editor"><b>editor</b></a> while the game is running to see how Hot Variables work!
+This procedure will constantly display a value in chat, try changing said value in the <a href="#editor"><b>editor</b></a> while the game is running to see how Hot Variables work!
 
 <h2 align="center" id="wactivate">When to activate it</h2>
 
@@ -117,7 +117,7 @@ This window will pop up:
 
 <img src="reporesources/hot_config_window.png" alt="Config window" width="350">
 
-To know what is <code>isJHotReloadActive</code> needed for see <a href="#wactivate"><b>When to activate it</b></a>.
+To know what <code>isJHotReloadActive</code> is needed for see <a href="#wactivate"><b>When to activate it</b></a>.
 
 When <code>crashOnJReadWriteFailure</code> is enabled if a Hot Variable fails to read or write a value the game will crash, otherwise it will simply display an error message in the console.
 
