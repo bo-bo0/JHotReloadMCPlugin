@@ -3,3 +3,5 @@
 </div>
 
 <h1 align="center">JHotReload MCreator Plugin</h1>
+
+<div align="center"><b>&copy; bo bo - 2026</b></div>
