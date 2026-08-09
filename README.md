@@ -18,7 +18,7 @@ This is especially useful while balancing or testing things such as:
 </ul>
 
 
-<h4 align="center">Installation</h4>
+<h2 align="center">Installation</h2>
 <ol>
     <li>Download the plugin</li>
     <li>Make sure Java plugins are enabled, then restart MCreator</li>
@@ -26,7 +26,7 @@ This is especially useful while balancing or testing things such as:
     <li>Enable the JHotReload API in your workspace settings</li>
 </ol>
 
-<h4 align="center">How to use it</h4>
+<h2 align="center">How to use it</h2>
 When you want a variable whose value can be manually changed while Minecraft is running, declare it as a Hot Variable instead of a normal one. And that's it! Now you can change its value at runtime. 
 
 A Hot Variable can be both delcared in procedures and custom code.
@@ -39,7 +39,7 @@ See <a href="#editor"><b>Hot Variables Editor</b></a>.
 Should you always keep it active?
 See <a href="#wactivate"><b>When to activate it</b></a>
 
-<h4 align="center" id="editor">Hot Variables Editor</h4>
+<h2 align="center" id="editor">Hot Variables Editor</h2>
 
 You can access the editor from the setting <code>JHotReload → Open hot variables</code> or by pressing the button in the toolbar:
 
@@ -67,7 +67,7 @@ The values you insert here are permanent, so even if you restart Minecraft or MC
 
 And yes, even when you export the mod it will keep using the values you set here.
 
-<h4 align="center" id="procedures">Procedures</h4>
+<h2 align="center" id="procedures">Procedures</h2>
 
 There are just a few procedures needed to manage Hot Variables, they can be found in the <code>JHotReload</code> section.
 
@@ -97,7 +97,7 @@ Simple procedure example:
 
 This procedure will constantly dispaly a value in chat, try changing said value in the <a href="#editor"><b>editor</b></a> while the game is running to see how Hot Variables work!
 
-<h4 align="center" id="wactivate">When to activate it</h4>
+<h2 align="center" id="wactivate">When to activate it</h2>
 
 You shouldn't keep JHotReload active even when you don't need it. It can cause performance issues and weird behaviour in some cases. There is an indicator in the toolbar to remind you when it's active, so you won't forget about it.
 
@@ -105,7 +105,7 @@ To disable it go to its <a href="#config"><b>config</b></a>: <code>JHotReload �
 
 When you export a mod, JHotReload is automatically disabled from the exported file (only from the exported JAR, not from your workspace), so don't worry about forgetting it enabled before exporting.
 
-<h4 align="center" id="config">Config</h4>
+<h2 align="center" id="config">Config</h2>
 
 To access the config settings go to: <code>JHotReload → Config</code>
 
