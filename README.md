@@ -43,25 +43,23 @@ See <a href="#wactivate"><b>When to activate it</b></a>
 
 You can access the editor from the setting <code>JHotReload → Open hot variables</code> or by pressing the button in the toolbar:
 
-<div align="center">
-    <img src="reporesources/variables_button.png" alt="Hot Variables Editor button">
-</div>
+
+<img src="reporesources/variables_button.png" alt="Hot Variables Editor button">
 
 <br>
 
 Once you do, this window will pop up:
 
-<div align="center">
-    <img src="reporesources/just_opened_editor.png" alt="Hot Variables Editor window opened" width="400">
-</div>
+
+<img src="reporesources/just_opened_editor.png" alt="Hot Variables Editor window opened" width="400">
+
 
 On the left side, under <code>JHotReload</code>, you can navigate your wrokspace directory structure. Locate a mod element that contains Hot Variables (elements that don't contain any Hot Variable will not be shown) and select it. (Note that Hot Variables will only appear here if the code/procedure where they are declared runs at least one time, you only need to make it run once and hit the <code>Refresh</code> button, no need to restart the game).
 
 Now the window will become something like this:
 
-<div align="center">
-    <img src="reporesources/located_variable_editor.png" alt="Hot Variables Editor window opened with a variable located" width="400">
-</div>
+<img src="reporesources/located_variable_editor.png" alt="Hot Variables Editor window opened with a variable located" width="400">
+
 
 You can simply type whatever value you want in the <code>value</code> section of the variable you want to edit, and changes will be applied automatically in game too. And don't worry, entering invalid values by mistake won't crash the game.
 
@@ -95,9 +93,7 @@ Note that this will also overwrite the value you set in the <a href="#editor"><b
 
 Simple procedure example:
 
-<div align="center">
-    <img src="reporesources/hot_example.png" alt="Procedure example" width="600">
-</div>
+<img src="reporesources/hot_example.png" alt="Procedure example" width="600">
 
 This procedure will constantly dispaly a value in chat, try changing said value in the <a href="#editor"><b>editor</b></a> while the game is running to see how Hot Variables work!
 
@@ -113,17 +109,13 @@ When you export a mod, JHotReload is automatically disabled from the exported fi
 
 To access the config settings go to: <code>JHotReload → Config</code>
 
-<div align="center">
-    <img src="reporesources/hot_config_open.png" alt="Config location" width="300">
-</div>
+<img src="reporesources/hot_config_open.png" alt="Config location" width="300">
 
 (Make sure to do this after a procedure/code that contains a Hot Variable was run at least once).
 
 This window will pop up:
 
-<div align="center">
-    <img src="reporesources/hot_config_window.png" alt="Config window" width="350">
-</div>
+<img src="reporesources/hot_config_window.png" alt="Config window" width="350">
 
 To know what is <code>isJHotReloadActive</code> needed for see <a href="#wactivate"><b>When to activate it</b></a>.
 
