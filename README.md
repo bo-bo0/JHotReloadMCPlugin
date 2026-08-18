@@ -4,7 +4,7 @@
 
 <h1 align="center">JHotReload MCreator Plugin</h1>
 
-<b>MCreator supported versions</b>: <code>2026.2</code>
+<b>Supported MCreator versions</b>: <code>2026.2</code>
 
 <strong>JHotReload for MCreator</strong> lets you manually change variable values while Minecraft is running without having to restart the game.
 
