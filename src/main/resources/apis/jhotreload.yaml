@@ -93,7 +93,7 @@ neoforge-1.21.1:
         }
     }
 
-neoforge-26.1.2:
+neoforge-26.1.2: &neoforge_moddev
   gradle: |
     def jhotreloadLibrary =
         files(rootProject.file(".jhotreload/JHotReload.jar"))
@@ -184,3 +184,5 @@ neoforge-26.1.2:
             into "META-INF/jhotreload"
         }
     }
+
+neoforge-26.3: *neoforge_moddev

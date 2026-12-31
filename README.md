@@ -4,7 +4,9 @@
 
 <h1 align="center">JHotReload MCreator Plugin</h1>
 
-<b>Supported MCreator versions</b>: <code>2026.2</code>
+<b>Supported MCreator versions</b>: <code>2026.2</code>, <code>2026.3</code>
+
+Supports NeoForge workspaces for Minecraft <code>1.21.1</code>, <code>26.1.2</code>, and <code>26.3</code> (depending on the generators installed in MCreator).
 
 <strong>JHotReload for MCreator</strong> lets you manually change variable values while Minecraft is running without having to restart the game.
 

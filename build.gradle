@@ -3,6 +3,7 @@ import groovy.json.JsonSlurper
 plugins
         {
             id "java"
+            id "idea"
         }
 
 repositories
@@ -35,6 +36,12 @@ dependencies
             implementation project(path: ":MCreator")
         }
 
+// MCreator 2026.3 configures an IDEA project model even when included as a subproject.
+project(":MCreator").plugins.withId("idea")
+        {
+            project(":MCreator").idea.project = rootProject.idea.project
+        }
+
 project(":MCreator").afterEvaluate
         {
             mcreatorProject ->
@@ -49,15 +56,23 @@ project(":MCreator").afterEvaluate
                                 }
         }
 
+def developmentPluginDirectory = layout.buildDirectory.dir("dev-plugins")
+
+def prepareDevelopmentPlugin = tasks.register("prepareDevelopmentPlugin", Sync)
+        {
+            // Only stage the current archive so older releases cannot shadow it in development mode.
+            from tasks.named("jar")
+            into developmentPluginDirectory
+        }
+
 tasks.register("runMCreatorWithPlugin", JavaExec)
         {
             group = "application"
             description = "Runs MCreator with the development plugin loaded"
 
-            dependsOn tasks.jar
+            dependsOn prepareDevelopmentPlugin
 
-            def pluginOutputDirectory = layout.buildDirectory
-                    .dir("libs")
+            def pluginOutputDirectory = developmentPluginDirectory
                     .get()
                     .asFile
                     .absolutePath
